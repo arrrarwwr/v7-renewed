@@ -1,0 +1,1 @@
+const {runScan,parseAI}=require("./_shared");module.exports=async(req,res)=>{try{const b=req.body||{};const filters=parseAI(b.query,b.tickers);const result=await runScan(filters);res.status(200).json({...result,aiQuery:b.query,parsedFilters:filters});}catch(e){res.status(500).json({ok:false,error:e.message||String(e)});}};
